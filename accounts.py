@@ -52,6 +52,7 @@ def add_account(username:str, password:str, checking:float  =0, savings:float=ac
     accounts_dict[acct_number] = {'account_number': acct_number, 'username': username,
                                   'password': password, 'checking': checking,
                                   'savings': savings, 'deposit_count': deposit_count}
+    username_password[username] = [password, acct_number]
     return acct_number
 
 def write_accounts()->None:

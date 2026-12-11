@@ -19,7 +19,7 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.su_button.clicked.connect(lambda: self.sign_up_function())
         self.si_button.clicked.connect(lambda: self.login_function())
         for btn in (self.su_back_button, self.back_button_2, self.logout_button, self.logout_button_2):
-            btn.clicked.connect(lambda: self.app_widget.setCurrentIndex(0))
+            btn.clicked.connect(lambda: (self.app_widget.setCurrentIndex(0), self.clear_inputs()))
         self.close_button.clicked.connect(lambda: self.su_successful_popup.hide())
         self.deposit_button.clicked.connect(lambda: self.checking_deposit())
         self.withdraw_button.clicked.connect(lambda: self.checking_withdraw())
@@ -30,6 +30,13 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.checking_withdraw_button.clicked.connect(lambda: self.accounts_popup_display("checking withdraw"))
         self.savings_deposit_button.clicked.connect(lambda: self.accounts_popup_display("savings deposit"))
         self.savings_withdraw_button.clicked.connect(lambda: self.accounts_popup_display("savings withdraw"))
+
+    def clear_inputs(self) -> None:
+        self.si_username_input.setText("")
+        self.si_password_input.setText("")
+        self.si_acct_num_input.setText("")
+        self.su_username_input.setText("")
+        self.su_password_input.setText("")
 
     def check_user_input(self, user_input:str, input_type:str="")->str |int:
         """
@@ -68,6 +75,9 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.checking_acct_balance.display(f'{self.checking_account.get_balance():,.2f}')
         self.savings_acct_balance.display(f'{self.savings_account.get_balance():,.2f}')
 
+        self.clear_inputs()
+
+
     def sign_up_function(self)->None:
         """
         a function that signs up a new account
@@ -78,7 +88,7 @@ class Logic(QMainWindow, Ui_MainWindow):
 
             if self.check_username(username):
                 account_num = accounts.add_account(username, password)
-                self.enter_accounts(str(account_num))
+                self.enter_accounts(account_num)
                 self.accounts_popup_display("entry")
 
         except ValueError:
